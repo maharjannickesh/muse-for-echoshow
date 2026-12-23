@@ -71,6 +71,7 @@ public class MainActivity extends Activity implements FaceView.Listener, CallEng
             wifiLock.setReferenceCounted(false); wifiLock.acquire();
             android.util.Log.i("MuseNative", "wifi low-latency lock held");
         } catch (Throwable t) { android.util.Log.w("MuseNative", "wifi lock: " + t); }
+        WifiHeal.start(this, new WifiHeal.Busy() { public boolean busy() { return engine != null && engine.inCall(); } });
         // Ambient light: a dim room turns the display off, a bright room turns it back on.
         android.hardware.SensorManager sm = (android.hardware.SensorManager) getSystemService(SENSOR_SERVICE);
         android.hardware.Sensor light = sm.getDefaultSensor(android.hardware.Sensor.TYPE_LIGHT);
@@ -225,6 +226,7 @@ public class MainActivity extends Activity implements FaceView.Listener, CallEng
         if (g != null) face.go(g);
         if (i != null && i.getStringExtra("view") != null) { boolean flat2d = "2d".equals(i.getStringExtra("view")); face.setHud(!flat2d); world.setVisibility(flat2d ? android.view.View.GONE : android.view.View.VISIBLE); }
         if (i != null && i.getStringExtra("pet") != null) world.pet(10000);
+        if (i != null && "test".equals(i.getStringExtra("wifiheal"))) WifiHeal.test = true;
         if (i != null && i.getStringExtra("mon") != null) try { world.showMon(Integer.parseInt(i.getStringExtra("mon"))); } catch (Throwable ignored) { }
         if (i != null && i.getStringExtra("micdump") != null) { int sec0 = 90; try { sec0 = Integer.parseInt(i.getStringExtra("micdump")); } catch (Throwable ignored) { } final int sec = Math.max(2, Math.min(90, sec0)); final java.io.File out = new java.io.File(getFilesDir(), "ring.wav"); new Thread(new Runnable() { public void run() { Log.i(TAG, "mic ring saved: " + MetaWake.dump(out, sec) + " samples"); } }).start(); }
         if (i != null && i.getStringExtra("tour3d") != null) { String tv = i.getStringExtra("tour3d"); if ("landmarks".equals(tv)) world.landmarkTour(true); else if ("off".equals(tv)) world.landmarkTour(false); else world.tour(); }

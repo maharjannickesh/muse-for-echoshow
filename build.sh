@@ -26,11 +26,13 @@ echo "[1/6] aapt2 compile resources"
 "$BT/aapt2" compile --dir res -o build/res.zip
 
 echo "[2/6] aapt2 link"
+# Target 28 on purpose: from 29 on, Android refuses an ordinary app's request to re-join
+# Wi-Fi, which WifiHeal needs to clear the Echo's slow-radio state.
 "$BT/aapt2" link -o build/base.apk \
     -I "$ANDROID_JAR" \
     --manifest AndroidManifest.xml \
     --java build/gen \
-    --min-sdk-version 30 --target-sdk-version 30 \
+    --min-sdk-version 28 --target-sdk-version 28 \
     --version-code 1 --version-name 1.0 \
     -A assets \
     build/res.zip

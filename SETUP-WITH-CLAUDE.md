@@ -195,7 +195,7 @@ Tell the person, briefly:
 |---|---|---|
 | `adb` says "No route to host" but the Echo answers ping | The Mac's adb server is stale | `adb kill-server`, then connect again |
 | Calls take 10 s or more to start | Wi-Fi power saving is on again | `adb shell iw dev wlan0 get power_save`; `./setup-echo.sh` |
-| Calls drop, ping to the router is 100 ms or more | The Echo's Wi-Fi has degraded | Restart the Echo |
+| Muse listens but never answers, ping to the router is 100 ms or more | The Echo's Wi-Fi radio came out of a hop between access points in a slow state | The app re-joins Wi-Fi by itself within about a minute (`wifi slow … joining again` in logcat, history in the app's `files/wifi-heal.log`). To test it: `adb shell am start -n com.musenative.app/.MainActivity --es wifiheal test` |
 | "Connecting" for a long time, log shows status 502 | Muse's server is asleep | Open the Muse app on the phone, try again |
 | Pairing never starts | Bluetooth is off or was removed | `./setup-echo.sh` turns it back on |
 | The screen stays black in a lit room | The app may not change the brightness | `adb shell appops set com.musenative.app WRITE_SETTINGS allow` |

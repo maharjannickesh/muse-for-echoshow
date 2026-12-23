@@ -112,6 +112,7 @@ git clone https://github.com/meta/muse-gadget-sdk ../muse-gadget-sdk
   answering.
 - Muse's server sleeps when idle; the first call after a long pause can take a few seconds or fail once.
 - The speaker level and Wi-Fi power-save setting reset when the Echo restarts (`setup-echo.sh` again).
+- The Echo's Wi-Fi radio sometimes turns slow after hopping between access points (100–300 ms to the router), and Muse then listens without answering. The app checks twice a minute and re-joins Wi-Fi when it sees this, outside calls.
 - Festival dates are only filled in for 2027.
 
 ## Licence
