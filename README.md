@@ -5,6 +5,15 @@ watch a small 3D world while it waits.
 
 This is an unofficial hobby project. It is not affiliated with or supported by Meta or Amazon.
 
+![Muse on the swing with her dogs, then the camera turns to the Mackinac Bridge and its road sign](docs/media/demo.gif)
+
+| | | |
+|---|---|---|
+| ![Brooklyn Bridge behind the square, with its name on a road sign](docs/media/brooklyn-bridge.png) | ![Lumbini behind the square](docs/media/lumbini.png) | ![The square at night](docs/media/night.png) |
+| ![Muse and the dogs walking along the street at Christmas](docs/media/street.png) | ![The apartment: hallway with stairs, and the living room](docs/media/apartment.png) | ![Muse in the kitchen](docs/media/kitchen.png) |
+
+Screen recordings from the Echo itself (960 × 480).
+
 ## Not technical? Let Claude do it
 
 Open [Claude Code](https://claude.com/claude-code) on a Mac in a copy of this repository and say:
