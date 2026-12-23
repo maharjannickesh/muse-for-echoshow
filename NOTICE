@@ -1,0 +1,22 @@
+muse-for-echoshow
+An unofficial Muse gadget app for a re-flashed Amazon Echo Show 5 (2nd generation).
+Not affiliated with, endorsed by or supported by Meta or Amazon.
+
+This project contains or is derived from:
+
+- Muse Gadget SDK, Copyright Meta Platforms, Inc., Apache License 2.0
+  https://github.com/meta/muse-gadget-sdk
+  The packages com.musenative.{crypto,noise,voice,pairing,store,avatar} are Java ports of the
+  SDK's Python reference code; test/vectors are generated from it; native/lib/*/libmuse_wakeword.so
+  is the SDK's "Hey Muse" wake-word detector built for 32-bit Android (see wakeword/).
+
+- sherpa-onnx (libs/sherpa-onnx-jvm-2.0.4.jar, libsherpa-onnx-jni.so and the keyword-spotting
+  model in assets/kws), Apache License 2.0, https://github.com/k2-fsa/sherpa-onnx
+
+- ONNX Runtime (libonnxruntime.so), MIT License, https://github.com/microsoft/onnxruntime
+
+The wake-word build downloads ExecuTorch (BSD), esp-nn (Apache 2.0) and
+esp-micro-speech-features (Apache 2.0) from the Espressif component registry; they are not
+stored in this repository.
+
+"Muse", "Meta", "Echo" and "Alexa" are trademarks of their owners.

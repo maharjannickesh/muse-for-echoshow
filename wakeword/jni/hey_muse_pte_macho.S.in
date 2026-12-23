@@ -1,0 +1,15 @@
+/* Host (macOS, Mach-O) variant of Meta's hey_muse_pte.S.in: same symbols
+ * and 16-byte alignment, Mach-O section syntax and leading underscores. */
+    .section __TEXT,__const
+    .balign 16
+    .globl _hey_muse_pte
+    .globl __binary_hey_muse_pte_start
+_hey_muse_pte:
+__binary_hey_muse_pte_start:
+    .incbin "@HEY_MUSE_PTE_PATH@"
+    .globl __binary_hey_muse_pte_end
+__binary_hey_muse_pte_end:
+    .balign 4
+    .globl _hey_muse_pte_length
+_hey_muse_pte_length:
+    .long @HEY_MUSE_PTE_LEN@
