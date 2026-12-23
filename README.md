@@ -5,6 +5,15 @@ watch a small 3D world while it waits.
 
 This is an unofficial hobby project. It is not affiliated with or supported by Meta or Amazon.
 
+## Not technical? Let Claude do it
+
+Open [Claude Code](https://claude.com/claude-code) on a Mac in a copy of this repository and say:
+
+> Read SETUP-WITH-CLAUDE.md and set up my Echo Show with it.
+
+[SETUP-WITH-CLAUDE.md](SETUP-WITH-CLAUDE.md) walks Claude through everything, including the risky unlock step, and tells it
+when to stop and ask you. You still need the Echo, a USB cable, the Muse app on your phone and an evening.
+
 ## What it does
 
 - **Voice calls with Muse.** "Hey Muse", a tap on the screen or the volume-down button starts a call;
